@@ -93,6 +93,7 @@ mkdocs serve
 
 Then open <http://127.0.0.1:8000>. `mkdocs build --strict` is what CI runs — it turns broken
 internal links into build failures, so run it before opening a PR that moves or renames pages.
+Commit new pages before running it, because the build fails on uncommitted ones.
 
 ## Contributing
 
