@@ -77,7 +77,9 @@ theme:
         name: Switch to system preference
 
 plugins:
-  - search
+  - search:
+      # Split terms like ALB/NLB and EC2,RDS but keep CI/CD and Node.js intact.
+      separator: '[\s\-,:!=\[\]()"]+|/(?![Cc][Dd]\b)|&[lg]t;'
   # Listings are placed with <!-- material/tags --> markers in tags.md.
   # Hierarchy groups topic/*, role/* and company/* under one heading each;
   # "interview" is on every page, so it's hidden rather than listed.
