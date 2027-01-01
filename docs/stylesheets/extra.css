@@ -292,3 +292,34 @@
     transform: none;
   }
 }
+
+
+/* Accessibility: text accent must pass 4.5:1 in both themes; #0969da is only
+   3.14:1 on the dark background, so use a lighter blue there. */
+:root {
+  --iv-accent-text: #0969da;
+}
+
+[data-md-color-scheme="slate"] {
+  --iv-accent-text: #6cb6ff;
+}
+
+.md-typeset a {
+  color: var(--iv-accent-text);
+}
+
+/* Links in body text need more than colour alone (WCAG 1.4.1). */
+.md-typeset p a,
+.md-typeset li a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* Header tabs and footer copyright were below 4.5:1. */
+.md-tabs__link {
+  opacity: 0.85;
+}
+
+.md-copyright {
+  color: rgba(255, 255, 255, 0.85);
+}
