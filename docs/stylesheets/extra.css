@@ -292,3 +292,47 @@
     transform: none;
   }
 }
+
+
+/* Print / save-as-PDF: revision layout with navigation removed. */
+@media print {
+  .md-header,
+  .md-sidebar,
+  .md-footer,
+  .md-search,
+  .md-top,
+  .md-content__button,
+  .md-tags,
+  .print-button {
+    display: none !important;
+  }
+
+  body,
+  .md-main,
+  .md-content {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  .md-grid {
+    max-width: none;
+  }
+
+  .md-typeset h2,
+  .md-typeset h3,
+  .md-typeset li,
+  .md-typeset blockquote {
+    break-inside: avoid;
+  }
+
+  .md-typeset pre,
+  .md-typeset code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .md-typeset a {
+    color: #111 !important;
+    text-decoration: none;
+  }
+}
