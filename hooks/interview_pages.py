@@ -305,7 +305,7 @@ def on_page_markdown(markdown, page, config, files):
     company = _companies.get(folder)
     iv = next((i for i in company.interviews if i.src == src), None) if company else None
     if iv is None:
-        return markdown
+        return markdown + alias_span(markdown, company.name if company else "")
 
     chips = [f"- :material-office-building-outline: [{company.name}](index.md)"]
     chips.append(f"- :material-account-tie-outline: {iv.role}")
@@ -313,4 +313,46 @@ def on_page_markdown(markdown, page, config, files):
         chips.append(f"- :material-briefcase-clock-outline: {iv.experience} experience")
     chips.append(f"- :material-format-list-numbered: {iv.questions} questions")
     strip = '\n\n<div class="iv-meta" markdown>\n\n' + "\n".join(chips) + "\n\n</div>\n"
-    return H1.sub(lambda m: m.group(0) + strip, markdown, count=1)
+    return H1.sub(lambda m: m.group(0) + strip, markdown, count=1) + alias_span(markdown, company.name)
+
+
+# Short names people actually type into search, keyed by the long form used
+# in interview wording. Aliases are indexed invisibly; visible text is
+# never rewritten.
+SEARCH_ALIASES = {
+    "Kubernetes": "k8s",
+    "Terraform": "tf",
+    "GitHub Actions": "gha",
+    "Amazon Web Services": "aws",
+    "Google Cloud Platform": "gcp",
+    "Microsoft Azure": "azure",
+    "Continuous Integration": "ci",
+    "Continuous Deployment": "cd",
+    "Continuous Delivery": "cd",
+    "Site Reliability Engineering": "sre",
+    "Larsen & Toubro": "l&t l and t",
+    "L&T": "l and t",
+}
+
+
+def search_aliases(text, company_name=""):
+    """Short forms to index for a page, from its wording and company name."""
+    aliases = []
+    for long_form, short_forms in SEARCH_ALIASES.items():
+        if re.search(rf"\b{re.escape(long_form)}\b", text, re.IGNORECASE):
+            aliases.extend(short_forms.split())
+    words = [word for word in re.split(r"[^A-Za-z]+", company_name) if word]
+    if len(words) > 1:
+        initials = "".join(word[0] for word in words).lower()
+        if len(initials) >= 2:
+            aliases.append(initials)
+    return sorted(set(aliases))
+
+
+def alias_span(text, company_name=""):
+    """Hidden markup carrying search aliases into the search index."""
+    aliases = search_aliases(text, company_name)
+    if not aliases:
+        return ""
+    joined = " ".join(aliases)
+    return f'\n\n<span aria-hidden="true" style="display:none">{joined}</span>\n'
