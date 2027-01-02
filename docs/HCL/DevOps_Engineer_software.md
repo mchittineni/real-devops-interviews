@@ -8,7 +8,6 @@ tags:
   - role/devops-engineer-software
   - topic/kubernetes
   - topic/docker
-  - topic/terraform
   - topic/monitoring
   - topic/security
 ---

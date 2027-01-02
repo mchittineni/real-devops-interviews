@@ -8,7 +8,6 @@ tags:
   - company/hcl
   - role/devops-engineer
   - topic/docker
-  - topic/terraform
   - topic/azure
   - topic/ci-cd
   - topic/jenkins

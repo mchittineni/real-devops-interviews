@@ -13,13 +13,14 @@ tags:
   - topic/jenkins
   - topic/ansible
   - topic/linux
-  - topic/networking
   - topic/security
   - topic/scripting
   - topic/databases
 ---
 
 # Undisclosed company — DevOps Engineer (Interview 13)
+
+## Round 1: Technical Interview Questions
 
 - What is the difference between import and include in Ansible?
 - Can the same Terraform code be used for different cloud providers?
@@ -52,9 +53,6 @@ tags:
 - What is the needs keyword in GitHub Actions?
 - Briefly explain the architecture of your current project.
 - Write the structure for building and pushing a Docker image for an application in GitHub Actions.
-- Round 1: Technical Interview Questions
-- See Thread ›
-- There are no messages in this thread yet.
 
 ## Round 2: Techno-Managerial Interview Questions
 
