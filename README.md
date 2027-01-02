@@ -95,6 +95,13 @@ Then open <http://127.0.0.1:8000>. `mkdocs build --strict` is what CI runs — i
 internal links into build failures, so run it before opening a PR that moves or renames pages.
 Commit new pages before running it, because the build fails on uncommitted ones.
 
+To run the build hook tests, use Python 3.13 and the same packages as the site:
+
+```bash
+python -m pip install pytest -r requirements-docs.txt
+python -m pytest tests -q
+```
+
 ## Contributing
 
 Have an interview experience worth sharing? Add it as a new file under the matching company folder in `docs/` (create the folder if it doesn't exist yet). Keep the one-file-per-interview format, and include the role and years of experience at the top if you can — it helps other candidates gauge relevance. If the company can't be named, put it under `docs/Others/`.
